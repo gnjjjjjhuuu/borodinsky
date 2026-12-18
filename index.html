@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jonathan fischer — vibecoder</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #ececec;
+    --dim: #8a8a8a;
+    --accent: #c026d3;
+    --accent2: #22d3ee;
+    --bg: #060608;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    line-height: 1.5;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: url('bg.jpg') center/cover no-repeat;
+    filter: grayscale(.3) brightness(.28) contrast(1.15);
+    z-index: -3;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 70% 20%, rgba(192,38,211,.22), transparent 55%),
+                linear-gradient(180deg, rgba(6,6,8,.6), rgba(6,6,8,.92));
+    z-index: -2;
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 2; }
+
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0; border-bottom: 1px dashed rgba(255,255,255,.14);
+    font-size: 12px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .topbar b { color: var(--accent2); }
+
+  .hero { padding: 90px 0 70px; }
+  .hero .kicker {
+    font-size: 13px; color: var(--accent); letter-spacing: .18em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(52px, 11vw, 128px); line-height: .88; letter-spacing: -.05em;
+    text-transform: lowercase;
+  }
+  h1 .thin { font-weight: 400; color: var(--dim); }
+  h1 .shift { display: inline-block; transform: translateX(18px); color: var(--accent); }
+  .hero .desc {
+    max-width: 520px; margin-top: 26px; color: #c7c7c7; font-size: 15px;
+    border-left: 2px solid var(--accent); padding-left: 16px;
+  }
+  .hero .desc b { color: #fff; }
+
+  .acts { margin-top: 34px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .act {
+    font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase;
+    letter-spacing: .08em; padding: 12px 20px; border: 1px solid rgba(255,255,255,.25);
+    color: var(--ink); text-decoration: none; transition: .2s;
+    background: rgba(6,6,8,.5);
+  }
+  .act:hover { border-color: var(--accent); color: var(--accent); transform: translate(-2px,-2px); }
+  .act.solid { background: var(--accent); border-color: var(--accent); color: #08080a; font-weight: 700; }
+  .act.solid:hover { background: #e879f9; color: #08080a; }
+
+  .block { padding: 64px 0; border-top: 1px dashed rgba(255,255,255,.14); }
+  .block .lbl {
+    font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 28px;
+  }
+  .row {
+    display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: baseline;
+    padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    transition: padding-left .2s, background .2s;
+  }
+  .row:hover { padding-left: 10px; background: rgba(192,38,211,.05); }
+  .row .num { color: var(--accent2); font-size: 13px; }
+  .row h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .row p { color: var(--dim); font-size: 14px; max-width: 620px; }
+
+  .contact-list { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+  .contact {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    text-decoration: none; color: var(--ink); transition: color .2s;
+  }
+  .contact span:first-child { font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; }
+  .contact span:last-child { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+  .contact:hover { color: var(--accent); }
+
+  footer {
+    padding: 40px 0 60px; border-top: 1px dashed rgba(255,255,255,.14);
+    font-size: 12px; color: #555; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .topbar { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>jf — <b>vibecoder</b></div>
+    <div>est. 2025 / offline build</div>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">jonathan fischer / бородинский</div>
+    <h1>
+      vibe<br>
+      <span class="thin">coded</span><br>
+      <span class="shift">stuff.</span>
+    </h1>
+    <div class="desc">
+      Я <b>vibecoder</b>. Собираю сайты, ботов и инструменты на вайбе: быстро и по делу, чтобы работало.
+    </div>
+    <div class="acts">
+      <a href="#about" class="act">кто я</a>
+      <a href="https://t.me/borodinsky" target="_blank" rel="noopener" class="act solid">залетай в тг</a>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="lbl">01 / подход</div>
+    <div class="row">
+      <div class="num">[01]</div>
+      <div>
+        <h3>быстро</h3>
+        <p>Идея → говори , сделаю как надо </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="num">[02]</div>
+      <div>
+        <h3>с умом</h3>
+        <p>Не пизжу, делаю сам 🤝</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="num">[03]</div>
+      <div>
+        <h3>с характером</h3>
+        <p>Свой стиль и подача — чтобы запоминалось, а не сливалось.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="lbl">02 / инструменты</div>
+    <div class="row">
+      <div class="num">[py]</div>
+      <div>
+        <h3>python</h3>
+        <p>Боты, скрипты, автоматизация, AI-агенты. Быстро и по делу.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="num">[js]</div>
+      <div>
+        <h3>html / css / js</h3>
+        <p>Сайты, интерфейсы, анимации — всё, что открывается в браузере.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="lbl">03 / контакты</div>
+    <div class="contact-list">
+      <a class="contact" href="https://t.me/borodinsky" target="_blank" rel="noopener">
+        <span>telegram</span>
+        <span>написать в лс →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 jonathan fischer</div>
+    <div>сделано вручную / без шаблонов</div>
+  </footer>
+
+</div>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
